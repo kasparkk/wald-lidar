@@ -26,9 +26,10 @@ MATCH_M = 2.5     # zwei Baumspitzen gelten als derselbe Baum, wenn sie so nah b
 
 def instance_dim(f):
     names = list(f.point_format.dimension_names)
-    for n in names:
-        if n.lower() == "predinstance":
-            return n
+    for want in ("predinstance_rct", "predinstance"):  # 3Dtrees schreibt RCT als PredInstance_RCT
+        for n in names:
+            if n.lower() == want:
+                return n
     for n in names:
         if "instance" in n.lower():
             return n
